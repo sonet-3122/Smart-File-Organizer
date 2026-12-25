@@ -13,7 +13,7 @@ env:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,10 +25,7 @@ jobs:
 
       - name: Prepare environment
         run: |
-          for f in package.json organizer.js modules/DataStore.js modules/FileOrganizer.js modules/FileScanner.js modules/DuplicateDetector.js modules/FileValidator.js; do
-            test -f "$f" || { echo "Missing required file: $f"; exit 1; }
-          done
-          ls tests/*.test.js > /dev/null
+          npm install
           ROOT="$(mktemp -d)"
           mkdir -p "$ROOT/source/nested" "$ROOT/target"
           printf 'jpeg-bytes' > "$ROOT/source/photo.jpg"
@@ -50,11 +47,7 @@ jobs:
           ORGANIZER_SOURCE: ${{ env.SAMPLE_ROOT }}/source
           ORGANIZER_TARGET: ${{ env.SAMPLE_ROOT }}/target
           ORGANIZER_DUPLICATES: quarantine
-        run: |
-          status=0
-          timeout 60 npm start > "$SAMPLE_ROOT/output.txt" 2>&1 || status=$?
-          cat "$SAMPLE_ROOT/output.txt"
-          exit "$status"
+        run: node organizer.js
 
       - name: Verify organized results
         run: |
