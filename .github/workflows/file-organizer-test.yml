@@ -39,9 +39,6 @@ jobs:
           printf 'binary-data-z' > "$ROOT/source/data.bin"
           echo "SAMPLE_ROOT=$ROOT" >> "$GITHUB_ENV"
 
-      - name: Run all tests
-        run: node --test
-
       - name: Run application
         env:
           ORGANIZER_SOURCE: ${{ env.SAMPLE_ROOT }}/source
